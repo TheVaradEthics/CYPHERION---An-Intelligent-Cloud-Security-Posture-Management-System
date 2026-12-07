@@ -1,0 +1,62 @@
+id,rule_id,title,service,severity,risk_score,status,cis_control,cis_verified,source,mode,description
+1,CYP-S3-001,S3 bucket publicly accessible — prod-app-bucket,S3,critical,90.0,open,2.1.1,True,synthetic,demo,S3 bucket allows public read/write access via ACL or bucket policy.
+5,CYP-S3-006,S3 bucket policy grants public access — prod-app-bucket,S3,critical,90.0,open,,False,synthetic,demo,S3 bucket policy contains a statement granting access to the public principal (*).
+9,CYP-S3-001,S3 bucket publicly accessible — prod-media-bucket,S3,critical,90.0,open,2.1.1,True,synthetic,demo,S3 bucket allows public read/write access via ACL or bucket policy.
+13,CYP-EC2-001,Security group allows SSH from 0.0.0.0/0 — prod-web-server-1,EC2,critical,90.0,open,4.1,True,synthetic,demo,Security group has an inbound rule allowing SSH (port 22) from the internet.
+17,CYP-EC2-001,Security group allows SSH from 0.0.0.0/0 — prod-api-server-1,EC2,critical,90.0,open,4.1,True,synthetic,demo,Security group has an inbound rule allowing SSH (port 22) from the internet.
+21,CYP-EC2-002,Security group allows RDP from 0.0.0.0/0 — prod-windows-app-1,EC2,critical,90.0,open,4.2,True,synthetic,demo,Security group has an inbound rule allowing RDP (port 3389) from the internet.
+23,CYP-EC2-001,Security group allows SSH from 0.0.0.0/0 — prod-web-sg,EC2,critical,90.0,open,4.1,True,synthetic,demo,Security group has an inbound rule allowing SSH (port 22) from the internet.
+34,CYP-RDS-001,RDS instance publicly accessible — prod-app-db,RDS,critical,90.0,open,2.3.1,True,synthetic,demo,RDS instance is publicly accessible from the internet.
+46,CYP-CT-001,CloudTrail not enabled / logging disabled — prod-main-trail,CloudTrail,critical,90.0,open,3.1,True,synthetic,demo,No CloudTrail trail is logging management events in this region.
+50,CYP-CT-001,CloudTrail not enabled / logging disabled — prod-eu-trail,CloudTrail,critical,90.0,open,3.1,True,synthetic,demo,No CloudTrail trail is logging management events in this region.
+58,CYP-LAMBDA-002,Lambda function URL is public with no authentication — prod-image-processor,Lambda,critical,90.0,open,,False,synthetic,demo,"Lambda function URL is configured with AuthType NONE, so anyone on the internet can invoke the function."
+3,CYP-S3-003,S3 bucket encryption at rest disabled — prod-app-bucket,S3,high,70.0,open,,False,synthetic,demo,S3 bucket has no default server-side encryption configured.
+4,CYP-S3-005,S3 Block Public Access disabled at bucket level — prod-app-bucket,S3,high,70.0,open,,False,synthetic,demo,"S3 bucket does not have Block Public Access enabled, so a future policy or ACL change could expose it publicly."
+8,CYP-S3-003,S3 bucket encryption at rest disabled — prod-logs-bucket,S3,high,70.0,open,,False,synthetic,demo,S3 bucket has no default server-side encryption configured.
+10,CYP-S3-003,S3 bucket encryption at rest disabled — prod-media-bucket,S3,high,70.0,open,,False,synthetic,demo,S3 bucket has no default server-side encryption configured.
+12,CYP-S3-005,S3 Block Public Access disabled at bucket level — prod-media-bucket,S3,high,70.0,open,,False,synthetic,demo,"S3 bucket does not have Block Public Access enabled, so a future policy or ACL change could expose it publicly."
+14,CYP-EC2-003,EBS volume not encrypted — prod-web-server-1,EC2,high,70.0,open,2.2.1,True,synthetic,demo,EBS volume attached to an instance is not encrypted.
+15,CYP-EC2-005,EC2 instance allows IMDSv1 (metadata service without token enforcement) — prod-web-server-1,EC2,high,70.0,open,,False,synthetic,demo,"EC2 instance metadata service does not require IMDSv2 tokens, so SSRF-style attacks can more easily obtain instance credentials."
+18,CYP-EC2-005,EC2 instance allows IMDSv1 (metadata service without token enforcement) — prod-api-server-1,EC2,high,70.0,open,,False,synthetic,demo,"EC2 instance metadata service does not require IMDSv2 tokens, so SSRF-style attacks can more easily obtain instance credentials."
+20,CYP-EC2-003,EBS volume not encrypted — prod-worker-1,EC2,high,70.0,open,2.2.1,True,synthetic,demo,EBS volume attached to an instance is not encrypted.
+24,CYP-EC2-003,EBS volume not encrypted — prod-web-vol-1,EC2,high,70.0,open,2.2.1,True,synthetic,demo,EBS volume attached to an instance is not encrypted.
+25,CYP-IAM-001,IAM user without MFA enabled — deploy-bot,IAM,high,70.0,open,1.10,True,synthetic,demo,IAM user with console access has no MFA device configured.
+26,CYP-IAM-002,IAM user with AdministratorAccess policy — deploy-bot,IAM,high,70.0,open,1.16,True,synthetic,demo,IAM user has the managed AdministratorAccess policy attached (excessive privilege).
+29,CYP-IAM-002,IAM user with AdministratorAccess policy — varad-admin,IAM,high,70.0,open,1.16,True,synthetic,demo,IAM user has the managed AdministratorAccess policy attached (excessive privilege).
+31,CYP-IAM-006,IAM role grants wildcard (*) permissions — prod-lambda-exec-role,IAM,high,70.0,open,,False,synthetic,demo,"IAM role policy grants wildcard actions (e.g. ""Action"": ""*"") or wildcard resources, violating least privilege."
+32,CYP-IAM-002,IAM user with AdministratorAccess policy — prod-app-admin-role,IAM,high,70.0,open,1.16,True,synthetic,demo,IAM user has the managed AdministratorAccess policy attached (excessive privilege).
+33,CYP-IAM-006,IAM role grants wildcard (*) permissions — prod-app-admin-role,IAM,high,70.0,open,,False,synthetic,demo,"IAM role policy grants wildcard actions (e.g. ""Action"": ""*"") or wildcard resources, violating least privilege."
+35,CYP-RDS-002,RDS storage not encrypted — prod-app-db,RDS,high,70.0,open,2.3.2,True,synthetic,demo,RDS instance storage is not encrypted at rest.
+38,CYP-RDS-002,RDS storage not encrypted — prod-legacy-db,RDS,high,70.0,open,2.3.2,True,synthetic,demo,RDS instance storage is not encrypted at rest.
+40,CYP-VPC-002,VPC default security group allows all traffic — prod-vpc,VPC,high,70.0,open,,False,synthetic,demo,The VPC default security group allows unrestricted inbound or outbound traffic.
+42,CYP-VPC-004,Network ACL allows unrestricted inbound traffic — prod-vpc,VPC,high,70.0,open,,False,synthetic,demo,Network ACL has an inbound rule allowing all traffic from 0.0.0.0/0.
+54,CYP-KMS-002,KMS key policy allows a wildcard (*) principal — prod-app-key,KMS,high,70.0,open,,False,synthetic,demo,"KMS key policy grants permissions to the wildcard principal (*), allowing any AWS principal to use the key."
+55,CYP-KMS-003,KMS key grants decrypt to overly broad principals — prod-app-key,KMS,high,70.0,open,,False,synthetic,demo,"KMS key policy grants kms:Decrypt to a broad set of principals, allowing decryption beyond the intended workload."
+60,CYP-LAMBDA-004,Lambda environment variables may contain plaintext secrets — prod-image-processor,Lambda,high,70.0,open,,False,synthetic,demo,"Lambda function has environment variables that look like plaintext secrets (keys named *SECRET*, *PASSWORD*, *TOKEN* or *KEY*)."
+2,CYP-S3-002,S3 bucket server access logging disabled — prod-app-bucket,S3,medium,45.0,open,2.1.3,True,synthetic,demo,S3 bucket does not have server access logging enabled.
+7,CYP-S3-002,S3 bucket server access logging disabled — prod-logs-bucket,S3,medium,45.0,open,2.1.3,True,synthetic,demo,S3 bucket does not have server access logging enabled.
+11,CYP-S3-004,S3 bucket versioning disabled — prod-media-bucket,S3,medium,45.0,open,,False,synthetic,demo,"S3 bucket does not have versioning enabled, so deleted or overwritten objects cannot be recovered."
+16,CYP-EC2-007,EC2 instance exposed with a public IP address — prod-web-server-1,EC2,medium,45.0,open,,False,synthetic,demo,"EC2 instance has a public IP address, making it directly reachable from the internet."
+19,CYP-EC2-007,EC2 instance exposed with a public IP address — prod-api-server-1,EC2,medium,45.0,open,,False,synthetic,demo,"EC2 instance has a public IP address, making it directly reachable from the internet."
+22,CYP-EC2-007,EC2 instance exposed with a public IP address — prod-windows-app-1,EC2,medium,45.0,open,,False,synthetic,demo,"EC2 instance has a public IP address, making it directly reachable from the internet."
+27,CYP-IAM-003,IAM access key older than 90 days — deploy-bot,IAM,medium,45.0,open,,False,synthetic,demo,IAM access key has not been rotated in over 90 days.
+28,CYP-IAM-004,IAM user with console access and password never expires — deploy-bot,IAM,medium,45.0,open,,False,synthetic,demo,"IAM user with console access has a password that never expires, increasing the window for credential abuse."
+30,CYP-IAM-005,IAM user inactive for over 90 days — ci-runner,IAM,medium,45.0,open,,False,synthetic,demo,IAM user has not signed in or used an access key for over 90 days; dormant credentials are a common attack entry point.
+36,CYP-RDS-003,RDS automated backups disabled — prod-app-db,RDS,medium,45.0,open,,False,synthetic,demo,"RDS instance has a backup retention period of 0, so automated backups are disabled and point-in-time recovery is unavailable."
+39,CYP-VPC-001,VPC flow logs not enabled — prod-vpc,VPC,medium,45.0,open,,False,synthetic,demo,"VPC has no flow logs enabled, so network traffic is not auditable."
+41,CYP-VPC-003,Subnet auto-assigns public IP addresses — prod-vpc,VPC,medium,45.0,open,,False,synthetic,demo,"Subnet automatically assigns public IP addresses to instances launched in it, exposing them to the internet by default."
+44,CYP-VPC-001,VPC flow logs not enabled — prod-eu-vpc,VPC,medium,45.0,open,,False,synthetic,demo,"VPC has no flow logs enabled, so network traffic is not auditable."
+47,CYP-CT-002,CloudTrail log file validation disabled — prod-main-trail,CloudTrail,medium,45.0,open,,False,synthetic,demo,"CloudTrail trail does not have log file validation enabled, so tampered log files cannot be detected."
+48,CYP-CT-003,CloudTrail trail is not multi-region — prod-main-trail,CloudTrail,medium,45.0,open,,False,synthetic,demo,"CloudTrail trail only logs a single region, leaving activity in other regions unrecorded."
+49,CYP-CT-004,CloudTrail logs not encrypted with a KMS key — prod-main-trail,CloudTrail,medium,45.0,open,,False,synthetic,demo,CloudTrail trail does not encrypt log files with a customer-managed KMS key.
+51,CYP-CT-002,CloudTrail log file validation disabled — prod-eu-trail,CloudTrail,medium,45.0,open,,False,synthetic,demo,"CloudTrail trail does not have log file validation enabled, so tampered log files cannot be detected."
+52,CYP-CT-004,CloudTrail logs not encrypted with a KMS key — prod-eu-trail,CloudTrail,medium,45.0,open,,False,synthetic,demo,CloudTrail trail does not encrypt log files with a customer-managed KMS key.
+53,CYP-KMS-001,KMS key rotation disabled — prod-app-key,KMS,medium,45.0,open,,False,synthetic,demo,Customer-managed KMS key does not have automatic annual rotation enabled.
+56,CYP-KMS-004,KMS key policy allows access from an external AWS account — prod-app-key,KMS,medium,45.0,open,,False,synthetic,demo,KMS key policy grants use of the key to a principal in another AWS account.
+57,CYP-LAMBDA-001,Lambda function with overly broad execution role — prod-image-processor,Lambda,medium,45.0,open,,False,synthetic,demo,Lambda execution role grants broad (*) permissions.
+59,CYP-LAMBDA-003,Lambda function uses a deprecated runtime — prod-image-processor,Lambda,medium,45.0,open,,False,synthetic,demo,"Lambda function runs on a runtime that AWS has deprecated, so it no longer receives security patches."
+6,CYP-S3-007,S3 bucket MFA Delete not enabled — prod-app-bucket,S3,low,20.0,open,,False,synthetic,demo,"S3 bucket versioning is enabled but MFA Delete is not, so versioned objects can be permanently deleted without MFA."
+37,CYP-RDS-004,RDS deletion protection disabled — prod-app-db,RDS,low,20.0,open,,False,synthetic,demo,"RDS instance does not have deletion protection enabled, so it can be deleted accidentally or maliciously."
+43,CYP-VPC-005,VPC has no S3 gateway endpoint — prod-vpc,VPC,low,20.0,open,,False,synthetic,demo,"VPC has no S3 gateway VPC endpoint, so traffic to S3 traverses the public internet instead of the AWS private network."
+45,CYP-VPC-005,VPC has no S3 gateway endpoint — prod-eu-vpc,VPC,low,20.0,open,,False,synthetic,demo,"VPC has no S3 gateway VPC endpoint, so traffic to S3 traverses the public internet instead of the AWS private network."
+61,CYP-LAMBDA-005,Lambda function has no active tracing configured — prod-image-processor,Lambda,low,20.0,open,,False,synthetic,demo,"Lambda function does not have AWS X-Ray active tracing enabled, limiting visibility into invocations and abuse."

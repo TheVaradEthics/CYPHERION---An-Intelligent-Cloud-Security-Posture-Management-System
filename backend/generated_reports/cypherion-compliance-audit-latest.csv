@@ -1,0 +1,26 @@
+Finding ID,Rule ID,Service,Severity,Resource,Title,Status
+1,CYP-S3-001,S3,critical,1,S3 bucket publicly accessible — prod-app-bucket,open
+2,CYP-S3-002,S3,medium,1,S3 bucket server access logging disabled — prod-app-bucket,open
+3,CYP-S3-003,S3,high,1,S3 bucket encryption at rest disabled — prod-app-bucket,open
+4,CYP-S3-005,S3,high,1,S3 Block Public Access disabled at bucket level — prod-app-bucket,open
+5,CYP-S3-006,S3,critical,1,S3 bucket policy grants public access — prod-app-bucket,open
+6,CYP-S3-007,S3,low,1,S3 bucket MFA Delete not enabled — prod-app-bucket,open
+7,CYP-S3-002,S3,medium,4,S3 bucket server access logging disabled — prod-logs-bucket,open
+8,CYP-S3-003,S3,high,4,S3 bucket encryption at rest disabled — prod-logs-bucket,open
+9,CYP-S3-001,S3,critical,6,S3 bucket publicly accessible — prod-media-bucket,open
+10,CYP-S3-003,S3,high,6,S3 bucket encryption at rest disabled — prod-media-bucket,open
+11,CYP-S3-004,S3,medium,6,S3 bucket versioning disabled — prod-media-bucket,open
+12,CYP-S3-005,S3,high,6,S3 Block Public Access disabled at bucket level — prod-media-bucket,open
+13,CYP-EC2-001,EC2,critical,7,Security group allows SSH from 0.0.0.0/0 — prod-web-server-1,open
+14,CYP-EC2-003,EC2,high,7,EBS volume not encrypted — prod-web-server-1,open
+15,CYP-EC2-005,EC2,high,7,EC2 instance allows IMDSv1 (metadata service without token enforcement) — prod-web-server-1,open
+16,CYP-EC2-007,EC2,medium,7,EC2 instance exposed with a public IP address — prod-web-server-1,open
+17,CYP-EC2-001,EC2,critical,9,Security group allows SSH from 0.0.0.0/0 — prod-api-server-1,open
+18,CYP-EC2-005,EC2,high,9,EC2 instance allows IMDSv1 (metadata service without token enforcement) — prod-api-server-1,open
+19,CYP-EC2-007,EC2,medium,9,EC2 instance exposed with a public IP address — prod-api-server-1,open
+20,CYP-EC2-003,EC2,high,11,EBS volume not encrypted — prod-worker-1,open
+21,CYP-EC2-002,EC2,critical,12,Security group allows RDP from 0.0.0.0/0 — prod-windows-app-1,open
+22,CYP-EC2-007,EC2,medium,12,EC2 instance exposed with a public IP address — prod-windows-app-1,open
+23,CYP-EC2-001,EC2,critical,13,Security group allows SSH from 0.0.0.0/0 — prod-web-sg,open
+24,CYP-EC2-003,EC2,high,15,EBS volume not encrypted — prod-web-vol-1,open
+25,CYP-IAM-001,IAM,high,17,IAM user without MFA enabled — deploy-bot,open

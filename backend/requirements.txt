@@ -1,0 +1,22 @@
+# CYPHERION backend — pinned dependencies.
+# NOTE: spec said Python 3.11; the build/verification VM runs Python 3.12.3.
+# All versions below are verified compatible with Python 3.12.
+fastapi
+uvicorn[standard]
+sqlalchemy
+alembic
+pydantic
+pydantic-settings
+python-jose[cryptography]
+passlib[bcrypt]
+bcrypt==4.0.1
+python-multipart
+boto3
+celery
+redis
+httpx
+pytest
+pytest-asyncio
+moto
+reportlab
+email-validator

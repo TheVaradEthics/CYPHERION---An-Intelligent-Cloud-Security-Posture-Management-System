@@ -1,0 +1,180 @@
+{
+  "findings": [
+    {
+      "id": 1,
+      "rule_id": "CYP-S3-001",
+      "service": "S3",
+      "severity": "critical",
+      "title": "S3 bucket publicly accessible \u2014 prod-app-bucket"
+    },
+    {
+      "id": 2,
+      "rule_id": "CYP-S3-002",
+      "service": "S3",
+      "severity": "medium",
+      "title": "S3 bucket server access logging disabled \u2014 prod-app-bucket"
+    },
+    {
+      "id": 3,
+      "rule_id": "CYP-S3-003",
+      "service": "S3",
+      "severity": "high",
+      "title": "S3 bucket encryption at rest disabled \u2014 prod-app-bucket"
+    },
+    {
+      "id": 4,
+      "rule_id": "CYP-S3-005",
+      "service": "S3",
+      "severity": "high",
+      "title": "S3 Block Public Access disabled at bucket level \u2014 prod-app-bucket"
+    },
+    {
+      "id": 5,
+      "rule_id": "CYP-S3-006",
+      "service": "S3",
+      "severity": "critical",
+      "title": "S3 bucket policy grants public access \u2014 prod-app-bucket"
+    },
+    {
+      "id": 6,
+      "rule_id": "CYP-S3-007",
+      "service": "S3",
+      "severity": "low",
+      "title": "S3 bucket MFA Delete not enabled \u2014 prod-app-bucket"
+    },
+    {
+      "id": 7,
+      "rule_id": "CYP-S3-002",
+      "service": "S3",
+      "severity": "medium",
+      "title": "S3 bucket server access logging disabled \u2014 prod-logs-bucket"
+    },
+    {
+      "id": 8,
+      "rule_id": "CYP-S3-003",
+      "service": "S3",
+      "severity": "high",
+      "title": "S3 bucket encryption at rest disabled \u2014 prod-logs-bucket"
+    },
+    {
+      "id": 9,
+      "rule_id": "CYP-S3-001",
+      "service": "S3",
+      "severity": "critical",
+      "title": "S3 bucket publicly accessible \u2014 prod-media-bucket"
+    },
+    {
+      "id": 10,
+      "rule_id": "CYP-S3-003",
+      "service": "S3",
+      "severity": "high",
+      "title": "S3 bucket encryption at rest disabled \u2014 prod-media-bucket"
+    },
+    {
+      "id": 11,
+      "rule_id": "CYP-S3-004",
+      "service": "S3",
+      "severity": "medium",
+      "title": "S3 bucket versioning disabled \u2014 prod-media-bucket"
+    },
+    {
+      "id": 12,
+      "rule_id": "CYP-S3-005",
+      "service": "S3",
+      "severity": "high",
+      "title": "S3 Block Public Access disabled at bucket level \u2014 prod-media-bucket"
+    },
+    {
+      "id": 13,
+      "rule_id": "CYP-EC2-001",
+      "service": "EC2",
+      "severity": "critical",
+      "title": "Security group allows SSH from 0.0.0.0/0 \u2014 prod-web-server-1"
+    },
+    {
+      "id": 14,
+      "rule_id": "CYP-EC2-003",
+      "service": "EC2",
+      "severity": "high",
+      "title": "EBS volume not encrypted \u2014 prod-web-server-1"
+    },
+    {
+      "id": 15,
+      "rule_id": "CYP-EC2-005",
+      "service": "EC2",
+      "severity": "high",
+      "title": "EC2 instance allows IMDSv1 (metadata service without token enforcement) \u2014 prod-web-server-1"
+    },
+    {
+      "id": 16,
+      "rule_id": "CYP-EC2-007",
+      "service": "EC2",
+      "severity": "medium",
+      "title": "EC2 instance exposed with a public IP address \u2014 prod-web-server-1"
+    },
+    {
+      "id": 17,
+      "rule_id": "CYP-EC2-001",
+      "service": "EC2",
+      "severity": "critical",
+      "title": "Security group allows SSH from 0.0.0.0/0 \u2014 prod-api-server-1"
+    },
+    {
+      "id": 18,
+      "rule_id": "CYP-EC2-005",
+      "service": "EC2",
+      "severity": "high",
+      "title": "EC2 instance allows IMDSv1 (metadata service without token enforcement) \u2014 prod-api-server-1"
+    },
+    {
+      "id": 19,
+      "rule_id": "CYP-EC2-007",
+      "service": "EC2",
+      "severity": "medium",
+      "title": "EC2 instance exposed with a public IP address \u2014 prod-api-server-1"
+    },
+    {
+      "id": 20,
+      "rule_id": "CYP-EC2-003",
+      "service": "EC2",
+      "severity": "high",
+      "title": "EBS volume not encrypted \u2014 prod-worker-1"
+    },
+    {
+      "id": 21,
+      "rule_id": "CYP-EC2-002",
+      "service": "EC2",
+      "severity": "critical",
+      "title": "Security group allows RDP from 0.0.0.0/0 \u2014 prod-windows-app-1"
+    },
+    {
+      "id": 22,
+      "rule_id": "CYP-EC2-007",
+      "service": "EC2",
+      "severity": "medium",
+      "title": "EC2 instance exposed with a public IP address \u2014 prod-windows-app-1"
+    },
+    {
+      "id": 23,
+      "rule_id": "CYP-EC2-001",
+      "service": "EC2",
+      "severity": "critical",
+      "title": "Security group allows SSH from 0.0.0.0/0 \u2014 prod-web-sg"
+    },
+    {
+      "id": 24,
+      "rule_id": "CYP-EC2-003",
+      "service": "EC2",
+      "severity": "high",
+      "title": "EBS volume not encrypted \u2014 prod-web-vol-1"
+    },
+    {
+      "id": 25,
+      "rule_id": "CYP-IAM-001",
+      "service": "IAM",
+      "severity": "high",
+      "title": "IAM user without MFA enabled \u2014 deploy-bot"
+    }
+  ],
+  "generated_at": "2026-11-19T07:24:43.699830+00:00"
+}
